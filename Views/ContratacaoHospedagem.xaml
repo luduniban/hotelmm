@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+             Title="Contratação"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0F172A">
+
+    <ScrollView>
+
+        <!-- TELA REDUZIDA EM 30% -->
+
+        <VerticalStackLayout Padding="20"
+                             Spacing="20"
+                             Scale="0.8">
+
+            <!-- IMAGEM -->
+
+            <Image Source="hotel.png"
+                   HeightRequest="180"
+                   Aspect="AspectFill"
+                   HorizontalOptions="Fill"
+                   Margin="0,10,0,10"/>
+
+            <!-- TÍTULO -->
+
+            <Label Text="Hotel Paradise"
+                   FontSize="38"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Reserve sua hospedagem com conforto e praticidade"
+                   FontSize="16"
+                   TextColor="#CBD5E1"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- CARD PRINCIPAL -->
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   Padding="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- HÓSPEDES -->
+
+                    <Label Text="Quantidade de Hóspedes"
+                           FontAttributes="Bold"
+                           FontSize="20"
+                           TextColor="#0F172A"/>
+
+                    <Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto,*"
+                          RowSpacing="20">
+
+                        <!-- ADULTOS -->
+
+                        <Label Grid.Row="0"
+                               Grid.Column="0"
+                               Text="Adultos"
+                               FontSize="18"/>
+
+                        <Label Grid.Row="0"
+                               Grid.Column="1"
+                               Text="{Binding Value}"
+                               BindingContext="{x:Reference stp_adultos}"
+                               FontSize="18"
+                               TextColor="#2563EB"
+                               FontAttributes="Bold"/>
+
+                        <Stepper Grid.Row="0"
+                                 Grid.Column="2"
+                                 x:Name="stp_adultos"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Increment="1"/>
+
+                        <!-- CRIANÇAS -->
+
+                        <Label Grid.Row="1"
+                               Grid.Column="0"
+                               Text="Crianças"
+                               FontSize="18"/>
+
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding Value}"
+                               BindingContext="{x:Reference stp_criancas}"
+                               FontSize="18"
+                               TextColor="#2563EB"
+                               FontAttributes="Bold"/>
+
+                        <Stepper Grid.Row="1"
+                                 Grid.Column="2"
+                                 x:Name="stp_criancas"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Increment="1"/>
+                    </Grid>
+
+                    <!-- SUÍTE -->
+
+                    <Frame BackgroundColor="#EFF6FF"
+                           CornerRadius="15"
+                           Padding="15">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="Escolha sua Suíte"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="#1D4ED8"/>
+
+                            <Picker x:Name="pck_quarto"
+                                    Title="Selecione sua acomodação"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- DATAS -->
+
+                    <Frame BackgroundColor="#F8FAFC"
+                           CornerRadius="15"
+                           Padding="15">
+
+                        <VerticalStackLayout Spacing="15">
+
+                            <Label Text="Período da Estadia"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="#1D4ED8"/>
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Label Text="Check-in:"
+                                       VerticalOptions="Center"/>
+
+                                <DatePicker x:Name="dtpck_checkin"
+                                            Format="dd/MM/yyyy"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Label Text="Check-out:"
+                                       VerticalOptions="Center"/>
+
+                                <DatePicker x:Name="dtpck_checkout"
+                                            Format="dd/MM/yyyy"/>
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- BOTÃO -->
+
+                    <Button Text="Avançar"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="15"
+                            HeightRequest="55"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
